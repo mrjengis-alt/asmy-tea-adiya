@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ASMY Шай — Шай дәмді, өмір сәнді</title>
+<meta name="description" content="ASMY шайлары: Жеңілдік шайы және Жігер қуат шайы. Құрамы қорапта ашық жазылған, бір қорапта 30 қалташа, 9 600 ₸.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --cream:#faf3e3; --cream2:#f3e7cf; --paper:#fffaf0;
+  --ink:#33261a; --ink-soft:#6f5b44;
+  --gold:#a87b1e; --gold-bright:#c9972f; --gold-pale:#e9cf8f;
+  --pink-soft:#f9e6ea; --pink-deep:#a34a5e;
+  --green:#22483a; --green-deep:#173328;
+  --card:#fffdf7; --line:rgba(168,123,30,.35);
+  --shadow:0 18px 44px rgba(90,60,20,.18);
+  --wa:#1fa855;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --cream:#171310; --cream2:#1f1812; --paper:#211a13;
+    --ink:#f2e7d3; --ink-soft:#c6ac87;
+    --gold:#d9ab4a; --gold-bright:#e3ba55; --gold-pale:#7d6227;
+    --pink-soft:#332127; --pink-deep:#e59cae;
+    --green:#9fc4ae; --green-deep:#0f2019;
+    --card:#251d15; --line:rgba(217,171,74,.35);
+    --shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Manrope",system-ui,sans-serif;
+  background:var(--cream); color:var(--ink);
+  line-height:1.65; font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:fixed; inset:0 0 auto 0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px;
+  background:color-mix(in srgb, var(--cream) 82%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar img{height:56px;width:auto}
+@media (max-width:560px){.topbar img{height:50px}}
+/* topbar logo: transparent gold ASMY mark, sits directly on the bar's
+   cream background — no rectangle, no border; a soft gold glow ties it
+   into the page palette */
+.topbar-logo{display:inline-flex;line-height:0}
+.topbar-logo img{
+  filter:drop-shadow(0 2px 9px rgba(201,151,47,.5)) drop-shadow(0 0 22px rgba(233,207,143,.35));
+}
+.lang-toggle{display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang-toggle button{
+  min-width:52px; min-height:44px; padding:0 14px;
+  font:700 15px "Manrope",sans-serif; letter-spacing:.04em;
+  background:transparent; color:var(--gold); border:0; cursor:pointer;
+}
+.lang-toggle button.active{background:var(--gold);color:#fff8ea}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.8,.3,1)}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- hero / opening ---------- */
+.hero{
+  position:relative; min-height:100svh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; overflow:hidden; padding:96px 22px 90px;
+}
+.hero-bg{position:absolute; inset:-12% 0; z-index:0; will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(250,243,227,.55) 0%, rgba(250,243,227,.18) 34%, rgba(250,243,227,.30) 72%, var(--cream) 100%);
+}
+@media (prefers-color-scheme: dark){
+  .hero::after{background:linear-gradient(180deg, rgba(23,19,16,.62) 0%, rgba(23,19,16,.25) 34%, rgba(23,19,16,.4) 72%, var(--cream) 100%)}
+}
+.hero-inner{position:relative;z-index:2;max-width:640px}
+.hero-logo-wrap{position:relative;width:min(300px,68vw);margin:0 auto 10px;isolation:isolate}
+.hero-logo{
+  width:100%;margin:0;position:relative;z-index:1;
+  opacity:0;will-change:filter,opacity;
+}
+.hero.play .hero-logo{animation:logoFill .5s ease 2.95s forwards}
+@keyframes logoFill{
+  0%{opacity:0;filter:brightness(1.35) saturate(1.15) drop-shadow(0 4px 18px rgba(120,84,20,0))}
+  100%{opacity:1;filter:brightness(1) saturate(1) drop-shadow(0 4px 18px rgba(120,84,20,.35))}
+}
+/* gold pen draw-on: an SVG trace of the logo is drawn stroke by stroke,
+   then crossfades into the real logo image above. The animations run only
+   while the hero carries .play (added by JS once the page has fully loaded
+   and the hero is on screen; removed when it scrolls away, so the draw
+   replays each time the hero comes back into view). */
+.draw-svg{
+  position:absolute;inset:0;width:100%;height:100%;z-index:2;
+  pointer-events:none;overflow:visible;
+}
+.hero.play .draw-svg{animation:drawFade .5s ease 2.95s forwards}
+@keyframes drawFade{to{opacity:0}}
+.draw-svg .pen-strokes{filter:drop-shadow(0 0 7px rgba(255,208,92,.95)) drop-shadow(0 1px 3px rgba(96,58,8,.45))}
+.draw-svg .dp{stroke-dasharray:1;stroke-dashoffset:1}
+.hero.play .draw-svg .dp{animation:drawStroke .38s cubic-bezier(.42,0,.58,1) forwards}
+@keyframes drawStroke{to{stroke-dashoffset:0}}
+.hero.play .draw-svg .dp1{animation-delay:.10s;animation-duration:.30s}
+.hero.play .draw-svg .dp2{animation-delay:.40s;animation-duration:.28s}
+.hero.play .draw-svg .dp3{animation-delay:.68s;animation-duration:.30s}
+.hero.play .draw-svg .dp4{animation-delay:.98s}
+.hero.play .draw-svg .dp5{animation-delay:1.36s}
+.hero.play .draw-svg .dp6{animation-delay:1.74s}
+.hero.play .draw-svg .dp7{animation-delay:2.12s}
+.hero.play .draw-svg .dp8{animation-delay:2.50s;animation-duration:.42s}
+.logo-sheen{
+  position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg, rgba(255,255,255,0) 38%, rgba(255,236,170,.9) 48%, rgba(255,255,255,1) 50%, rgba(255,236,170,.9) 52%, rgba(255,255,255,0) 62%);
+  background-size:200% 100%;background-position:110% 0;background-repeat:no-repeat;
+  -webkit-mask-image:url("img-01.png");mask-image:url("img-01.png");
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+}
+.footer-logo-wrap{position:relative;width:170px;margin:0 auto 10px;isolation:isolate}
+.footer-logo-wrap img{width:100%;margin:0;position:relative;z-index:1}
+.footer-logo-wrap.play .logo-sheen{animation:logoSheenMove 1.1s ease-in-out forwards}
+@keyframes logoSheenMove{
+  0%{opacity:0;background-position:110% 0}
+  12%{opacity:1}
+  88%{opacity:1}
+  100%{opacity:0;background-position:-20% 0}
+}
+.hero .slogan{
+  font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:600;
+  font-size:clamp(30px,7.4vw,46px); line-height:1.2; color:var(--green-deep);
+  text-shadow:0 1px 0 rgba(255,250,235,.6);
+}
+@media (prefers-color-scheme: dark){.hero .slogan{color:#f4e3bb;text-shadow:0 2px 14px rgba(0,0,0,.5)}}
+.hero .sub{margin-top:14px;font-size:clamp(16px,4.4vw,19px);color:var(--ink);font-weight:600}
+.hero-fade{opacity:0;transform:translateY(16px)}
+.hero.play .hero-fade{animation:heroIn 1.6s ease forwards}
+.hero.play .hero-fade.f2{animation-delay:3.55s}.hero.play .hero-fade.f3{animation-delay:4.05s}
+@keyframes heroIn{to{opacity:1;transform:none}}
+.scroll-hint{
+  position:absolute; left:50%; bottom:26px; transform:translateX(-50%); z-index:2;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  font-size:14px; font-weight:700; letter-spacing:.14em; color:var(--gold);
+  text-decoration:none; min-height:48px; justify-content:flex-end;
+}
+.scroll-hint .chev{font-size:20px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* ---------- acts ---------- */
+.act{position:relative;padding:88px 20px;overflow:hidden}
+.act.alt{background:var(--cream2)}
+.act.pinkbg{background:linear-gradient(180deg,var(--cream) 0%,var(--pink-soft) 22%,var(--pink-soft) 80%,var(--cream) 100%)}
+.act.greenbg{background:linear-gradient(180deg,var(--cream) 0%,#e7ecdd 18%,#e7ecdd 82%,var(--cream) 100%)}
+@media (prefers-color-scheme: dark){
+  .act.greenbg{background:linear-gradient(180deg,var(--cream) 0%,#1a261e 18%,#1a261e 82%,var(--cream) 100%)}
+}
+.wrap{max-width:1020px;margin:0 auto;position:relative;z-index:2}
+.kicker{
+  font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-weight:600;
+  font-size:21px; color:var(--gold); text-align:center;
+  display:flex; align-items:center; gap:14px; justify-content:center;
+}
+.kicker::before,.kicker::after{content:"";height:1px;width:44px;background:var(--gold);opacity:.55}
+.act h2{
+  font-family:"Cormorant Garamond",Georgia,serif; font-weight:700;
+  font-size:clamp(34px,8.6vw,54px); line-height:1.12; text-align:center; margin:10px 0 8px;
+}
+.act .subtitle{text-align:center;font-size:19px;font-weight:700;color:var(--pink-deep);margin-bottom:14px}
+.act.goldact .subtitle{color:var(--gold)}
+.act p.lead{max-width:640px;margin:0 auto 18px;text-align:center;font-size:clamp(16.5px,4.5vw,18.5px);color:var(--ink)}
+.act p.lead b{color:var(--green)}
+@media (prefers-color-scheme: dark){.act p.lead b{color:var(--gold-bright)}}
+.closing{
+  max-width:640px;margin:26px auto 0;text-align:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+  font-size:clamp(22px,6vw,28px);line-height:1.35;color:var(--green);
+}
+@media (prefers-color-scheme: dark){.closing{color:var(--gold-bright)}}
+
+.orn{display:flex;justify-content:center;margin:6px auto 20px;color:var(--gold);opacity:.85}
+.orn svg{width:150px;height:22px}
+
+/* photos */
+.photo{
+  border-radius:16px; overflow:hidden; box-shadow:var(--shadow);
+  border:1px solid var(--line); background:var(--card); cursor:zoom-in;
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+figure{margin:0}
+figcaption{text-align:center;font-size:14px;color:var(--ink-soft);margin-top:10px;font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:30px auto 0}
+.duo .photo{aspect-ratio:4/5}
+.solo{max-width:400px;margin:30px auto 0}
+.solo .photo{aspect-ratio:4/5}
+@media (max-width:560px){.duo{gap:10px}}
+.trio{display:grid;gap:16px;max-width:940px;margin:30px auto 0;align-items:start}
+@media (min-width:700px){.trio{grid-template-columns:repeat(3,1fr)}}
+/* original-format photos: shown in their own rectangular proportions,
+   never cropped to a fixed frame and never rounded into a circle */
+.photo.nat img{height:auto;object-fit:initial}
+.trio .photo img{height:auto;object-fit:initial}
+.toast-sec{padding:54px 20px 6px}
+.toast-photo{max-width:780px;margin:0 auto}
+.tray-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:840px;margin:32px auto 0;align-items:start}
+.tray-solo{max-width:640px;margin:34px auto 0}
+.brew-duo{display:grid;gap:16px;max-width:880px;margin:34px auto 0;align-items:start}
+@media (min-width:700px){.brew-duo{grid-template-columns:1fr 1fr}}
+.brew-solo{max-width:520px;margin:34px auto 0}
+@media (max-width:560px){.tray-duo{gap:10px}}
+.brew-photo{max-width:520px;margin:34px auto 0}
+.brew-photo .photo{aspect-ratio:3/4}
+
+/* split layout for product acts */
+.split{display:grid;gap:34px;align-items:start;max-width:940px;margin:26px auto 0}
+@media (min-width:820px){.split{grid-template-columns:400px 1fr;gap:48px}}
+.split .photo{aspect-ratio:4/5}
+.split .txt{text-align:left}
+.split .txt p{margin-bottom:16px;font-size:17.5px}
+.ing-title{font-weight:800;margin:22px 0 12px;font-size:16px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  padding:9px 15px;border-radius:999px;font-weight:700;font-size:15px;
+  border:1.5px solid var(--gold);color:var(--ink);background:var(--card);
+  opacity:0;transform:translateY(12px) scale(.96);
+  transition:opacity .55s ease,transform .55s ease,box-shadow .55s ease;
+}
+.chips.in .chip{opacity:1;transform:none;box-shadow:0 0 0 4px color-mix(in srgb, var(--gold-pale) 35%, transparent)}
+.gift{
+  margin-top:24px;padding:18px 20px;border-radius:14px;
+  background:var(--card);border:1.5px dashed var(--pink-deep);
+}
+.gift .gt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;color:var(--pink-deep)}
+.gift p{margin:4px 0 0;font-size:15.5px;color:var(--ink-soft)}
+.tagline{
+  margin-top:22px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-size:23px;font-weight:600;color:var(--green);line-height:1.35;
+}
+@media (prefers-color-scheme: dark){.tagline{color:var(--gold-bright)}}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}
+.price-row .price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:42px;color:var(--ink)}
+.price-row .per{font-weight:700;color:var(--ink-soft);font-size:16px}
+.order-link{
+  display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:10px 22px;
+  border-radius:999px;background:var(--green);color:#fdf6e3;text-decoration:none;font-weight:800;font-size:16px;
+}
+@media (prefers-color-scheme: dark){.order-link{background:var(--gold);color:#241a08}}
+
+/* act 4 — math */
+.math{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin:34px auto 6px;text-align:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;
+}
+.math .num{font-size:clamp(38px,10vw,58px)}
+.math .op{font-size:clamp(26px,7vw,40px);color:var(--gold)}
+.math .eq{
+  font-size:clamp(56px,15vw,92px);color:var(--gold);
+  text-shadow:0 4px 24px color-mix(in srgb, var(--gold-pale) 65%, transparent);
+}
+.math-note{text-align:center;font-weight:700;color:var(--ink-soft);margin-bottom:20px}
+
+/* act 5 — steps */
+.steps{display:grid;gap:14px;max-width:860px;margin:34px auto 0}
+@media (min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+.step{
+  display:flex;gap:16px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(90,60,20,.08);
+}
+.step .n{
+  flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;
+  background:var(--gold);color:#fff8ea;
+}
+.step h3{font-size:18px;font-weight:800;margin-bottom:2px}
+.step p{font-size:15.5px;color:var(--ink-soft)}
+.cup-wrap{display:flex;justify-content:center;margin-top:8px}
+.steam path{stroke:var(--gold);stroke-width:3;fill:none;stroke-linecap:round;opacity:0;animation:steamUp 2.8s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.7s}.steam path:nth-child(3){animation-delay:1.4s}
+@keyframes steamUp{0%{opacity:0;transform:translateY(5px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+
+/* finale */
+.finale{position:relative;padding:96px 20px 0;overflow:hidden}
+.finale-bg{position:absolute;inset:0;z-index:0}
+.finale-bg img{width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.4}
+.finale::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--cream) 0%,transparent 30%,transparent 70%,var(--green-deep) 100%)}
+.finale .wrap{z-index:2}
+form{
+  max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:26px 22px 24px;text-align:left;
+}
+form .flogo{width:150px;margin:0 auto 16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:7px}
+.field input[type=text],.field input[type=tel]{
+  width:100%;min-height:50px;padding:12px 14px;font:500 16px "Manrope",sans-serif;
+  color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+}
+.field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.prod-group{display:grid;gap:9px}
+.prod-opt{position:relative}
+.prod-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.prod-opt .po{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:52px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--paper);font-weight:700;font-size:16px;cursor:pointer;
+}
+.prod-opt .po small{color:var(--ink-soft);font-weight:700;white-space:nowrap}
+.prod-opt input:checked + .po{border-color:var(--gold);background:color-mix(in srgb, var(--gold-pale) 32%, var(--paper));box-shadow:0 0 0 3px color-mix(in srgb, var(--gold-pale) 45%, transparent)}
+.prod-opt input:focus-visible + .po{outline:2px solid var(--gold);outline-offset:2px}
+.qty-row{display:flex;align-items:center;gap:16px}
+.qty-btn{
+  width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);
+  background:var(--paper);color:var(--gold);font-size:26px;font-weight:800;cursor:pointer;line-height:1;
+}
+.qty-val{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:700;min-width:44px;text-align:center}
+.total-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-top:1px dashed var(--line);padding-top:16px;margin-top:4px;
+}
+.total-row .t-lab{font-weight:800}
+.total-row .t-val{font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:700;color:var(--gold)}
+.err{display:none;margin-top:12px;color:#b3261e;font-weight:700;font-size:15px}
+.err.show{display:block}
+@media (prefers-color-scheme: dark){.err{color:#ff9d94}}
+.submit{
+  width:100%;min-height:56px;margin-top:18px;border:0;border-radius:14px;cursor:pointer;
+  background:var(--wa);color:#fff;font:800 17px "Manrope",sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;
+}
+.or-line{text-align:center;margin:22px auto 10px;font-weight:700;color:var(--ink-soft);font-size:15px}
+.wa-plain{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  max-width:560px;margin:0 auto;min-height:54px;padding:12px 20px;border-radius:14px;
+  border:2px solid var(--wa);color:var(--wa);text-decoration:none;font-weight:800;font-size:17px;
+  background:color-mix(in srgb, var(--card) 90%, transparent);
+}
+.phone-line{text-align:center;margin-top:14px;font-size:19px;font-weight:800}
+.phone-line a{color:var(--ink);text-decoration:none}
+footer{
+  position:relative;z-index:2;margin-top:64px;background:var(--green-deep);color:#efe3c2;
+  text-align:center;padding:38px 20px 44px;
+}
+footer img{width:170px;margin:0 auto 10px}
+footer .fslogan{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:23px;font-weight:600}
+footer .fphone{margin-top:8px;font-weight:700}
+footer .fphone a{color:#efe3c2;text-decoration:none}
+
+/* lightbox */
+.lb{
+  position:fixed;inset:0;z-index:100;background:rgba(18,12,6,.92);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:88svh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb button{
+  position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);color:#fff;font-size:24px;cursor:pointer;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .chip{opacity:1;transform:none;transition:none}
+  .hero-fade{opacity:1;transform:none;animation:none}
+  .hero-logo{opacity:1;animation:none;filter:drop-shadow(0 4px 18px rgba(120,84,20,.35))}
+  .draw-svg{display:none}
+  .logo-sheen{display:none;animation:none}
+  .scroll-hint .chev,.steam path{animation:none}
+  .steam path{opacity:.7}
+}
+</style>
+<noscript><style>
+.hero-logo{opacity:1}
+.hero-fade{opacity:1;transform:none}
+.draw-svg{display:none}
+</style></noscript>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="topbar-logo"><img src="img-01.png" alt="ASMY"></span>
+  <div class="lang-toggle" role="group" aria-label="Тіл / Язык">
+    <button type="button" id="btn-kk" class="active" aria-pressed="true">KZ</button>
+    <button type="button" id="btn-ru" aria-pressed="false">RU</button>
+  </div>
+</header>
+
+<!-- ============ OPENING ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" data-plx="0.18"><img src="img-02.jpg" alt="Бұлт пен тұман арасындағы жасыл орманмен көмкерілген терең таулар"></div>
+  <div class="hero-inner">
+    <div class="hero-logo-wrap"><img class="hero-logo" src="img-03.png" alt="ASMY"><svg class="draw-svg" viewBox="0 0 895 460" aria-hidden="true" focusable="false"><defs><linearGradient id="penGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#ffd964"/><stop offset="1" stop-color="#e8ab2e"/></linearGradient></defs><g class="pen-strokes" fill="none" stroke="url(#penGold)" stroke-linecap="round" stroke-linejoin="round"><path class="dp dp1" pathLength="1" stroke-width="9" d="M285 100 C262 96 256 72 272 62 C287 53 301 68 294 84 C320 88 344 56 372 34 C390 20 410 14 424 22"/><path class="dp dp2" pathLength="1" stroke-width="9" d="M424 24 C436 8 458 8 470 24 C458 40 436 40 424 24 Z"/><path class="dp dp3" pathLength="1" stroke-width="9" d="M470 22 C484 14 504 20 522 34 C550 56 574 88 600 84 C593 68 607 53 622 62 C638 72 632 96 609 100"/><path class="dp dp4" pathLength="1" stroke-width="17" d="M24 336 L102 140 L182 334"/><path class="dp dp5" pathLength="1" stroke-width="17" d="M322 158 C296 128 238 132 232 172 C226 214 330 224 336 268 C342 314 272 348 236 322"/><path class="dp dp6" pathLength="1" stroke-width="17" d="M408 336 L408 142 L490 262 L574 142 L574 336"/><path class="dp dp7" pathLength="1" stroke-width="17" d="M654 144 L762 256 L870 144 M762 256 L762 336"/><path class="dp dp8" pathLength="1" stroke-width="15" d="M60 412 C300 350 595 350 836 406"/></g><g id="penTip" opacity="0"><circle r="14" fill="rgba(255,205,100,.35)"/><circle r="6.5" fill="#ffe49a" stroke="#a8741a" stroke-width="1.5"/></g></svg></div>
+    <div class="slogan hero-fade f2" data-i18n="slogan">Шай дәмді — өмір сәнді</div>
+    <p class="sub hero-fade f3" data-i18n="heroSub">Екі шай, екі хикая — таудан дастарқаныңызға дейін.</p>
+  </div>
+  <a class="scroll-hint" href="#act1"><span data-i18n="scroll">Төмен қарай</span><span class="chev">⌄</span></a>
+</section>
+
+<!-- ============ TOAST · SHARED MOMENT ============ -->
+<section class="toast-sec">
+  <div class="wrap">
+    <figure class="toast-photo rv">
+      <div class="photo nat" data-lb><img src="img-04.jpg" alt="Екі әйел шай шыныларын қағыстырып, күлімсіреп тұр" loading="lazy"></div>
+      <figcaption data-i18n="capToast">Екі шыны шай — ортақ жылы сәт</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ACT 1 ============ -->
+<section class="act" id="act1">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="a1k">І акт</div>
+    <h2 class="rv d1" data-i18n="a1t">Таудан келген құрам</h2>
+    <div class="orn rv d1" aria-hidden="true"><svg viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 11 H52 M98 11 H150"/><path d="M75 2 L84 11 L75 20 L66 11 Z"/><circle cx="58" cy="11" r="2.4" fill="currentColor" stroke="none"/><circle cx="92" cy="11" r="2.4" fill="currentColor" stroke="none"/><path d="M75 6.5 L78.5 11 L75 15.5 L71.5 11 Z" fill="currentColor" stroke="none"/></svg></div>
+    <p class="lead rv d1" data-i18n="a1p1">Бұл хикая таудан басталады. Алтын қораптың бетіндегі шыңдар мен дала — жай ғана сурет емес: бұл шайлардың құрамындағы өсімдіктердің әлемі. Раушан гүлі, хризантема, лотос жапырағы, годжи жидегі және басқа да өсімдіктер — бәрі осы табиғаттан.</p>
+    <p class="lead rv d2" data-i18n="a1p2">Қораптардың бүйірінде әр өсімдіктің аты суретімен бірге жазылған. Өзіңіз оқып көріңіз — қызғылт қорапта да, алтын қорапта да.</p>
+    <div class="trio">
+      <figure class="rv d1">
+        <div class="photo nat" data-lb><img src="img-05.jpg" alt="Тоғанда жапырақтар арасында гүлдеп тұрған қызғылт лотос" loading="lazy"></div>
+        <figcaption data-i18n="capLotus">Лотос</figcaption>
+      </figure>
+      <figure class="rv d2">
+        <div class="photo nat" data-lb><img src="img-06.webp" alt="Бұтақта пісіп тұрған қызыл годжи жидектері" loading="lazy"></div>
+        <figcaption data-i18n="capGoji">Годжи жидегі</figcaption>
+      </figure>
+      <figure class="rv d3">
+        <div class="photo nat" data-lb><img src="img-07.webp" alt="Толық гүлдеп тұрған раушан бұтасы" loading="lazy"></div>
+        <figcaption data-i18n="capRose">Раушан гүлі</figcaption>
+      </figure>
+      <figure class="rv d1">
+        <div class="photo nat" data-lb><img src="img-08.jpg" alt="Гүлдеп тұрған түрлі түсті хризантемалар" loading="lazy"></div>
+        <figcaption data-i18n="capChrys">Хризантема гүлі</figcaption>
+      </figure>
+      <figure class="rv d2">
+        <div class="photo nat" data-lb><img src="img-09.jpg" alt="Жасыл жалбыз жапырақтары ірі планда" loading="lazy"></div>
+        <figcaption data-i18n="capMint">Жалбыз</figcaption>
+      </figure>
+      <figure class="rv d3">
+        <div class="photo nat" data-lb><img src="img-10.jpg" alt="Қызыл жидектері піскен женьшень өсімдіктері" loading="lazy"></div>
+        <figcaption data-i18n="capGinseng">Женьшень</figcaption>
+      </figure>
+    </div>
+    <p class="closing rv" data-i18n="a1close">Құрамының бәрі қорапта жазылған — көрінеді, оқылады, ештеңе жасырылмаған.</p>
+  </div>
+</section>
+
+<!-- ============ ACT 2 · PINK ============ -->
+<section class="act pinkbg" id="act2">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="a2k">ІІ акт · Оның қорабы</div>
+    <h2 class="rv d1">Жеңілдік шайы</h2>
+    <div class="subtitle rv d1" data-i18n="a2sub">Чай для лёгкости</div>
+    <div class="split">
+      <figure class="rv d1">
+        <div class="photo" data-lb><img src="img-11.jpg" alt="Жеңілдік шайы — қызғылт қораптың алдыңғы беті" loading="lazy"></div>
+        <figcaption data-i18n="capPinkFront">«Жеңілдік шайы» — қораптың алдыңғы беті</figcaption>
+      </figure>
+      <div class="txt">
+        <p class="rv" data-i18n="a2p">Күн батып, үй тынышталады. Тері күтімінің кешкі рәсімінен кейін ол өзіне бір шыны шай демдейді — бұл оның өзіне ғана арналған тыныш сәті.</p>
+        <div class="ing-title rv" data-i18n="a2ing">Құрамындағы 6 өсімдік — бірінен соң бірі жанады:</div>
+        <div class="chips" id="chips-pink"></div>
+        <div class="gift rv">
+          <div class="gt" data-i18n="a2giftT">Қаптамада сыйлық бар</div>
+          <p data-i18n="a2gift">Бұл — қораптың өзінде жазылған кішкентай құпия. Сыйлықтың не екенін қорапты ашқанда көресіз.</p>
+        </div>
+        <p class="tagline rv" data-i18n="a2tag">«Табиғаттың жеңілдігін сезініңіз»</p>
+        <div class="price-row rv">
+          <span class="price">9 600 ₸</span>
+          <span class="per">· 30 <span data-i18n="sachet">қалташа</span></span>
+        </div>
+        <a class="order-link rv" href="#order" data-i18n="toOrder">Тапсырыс беру</a>
+      </div>
+    </div>
+    <div class="tray-solo">
+      <figure class="rv">
+        <div class="photo nat" data-lb><img src="img-12.jpg" alt="Жеңілдік шайының қызғылт қорабы, демделген шай шынысы мен үшбұрышты шай қалташасы ағаш тұғырда" loading="lazy"></div>
+        <figcaption data-i18n="capTrayWomen">«Жеңілдік шайы» — ағаш тұғырдағы шай сәті</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 3 · GOLD ============ -->
+<section class="act greenbg goldact" id="act3">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="a3k">ІІІ акт · Жолдасына арналған қорап</div>
+    <h2 class="rv d1">Жігер қуат шайы</h2>
+    <div class="subtitle rv d1" data-i18n="a3sub">Ер азаматтарға арналған шөп шайы</div>
+    <div class="split">
+      <figure class="rv d1">
+        <div class="photo" data-lb><img src="img-13.jpg" alt="Жігер қуат шайы — алтын қораптың алдыңғы беті, таудағы жылқы" loading="lazy"></div>
+        <figcaption data-i18n="capGoldFront">«Жігер қуат шайы» — қораптың алдыңғы беті</figcaption>
+      </figure>
+      <div class="txt">
+        <p class="rv" data-i18n="a3p">Хикая тауға қайтады — алтын қорапта жылқы тұрған шыңдарға. Бұл шайды ол таңдайды, ол демдейді де, бір шыны шайды жолдасының жанына қояды. Ер азаматтарға арналған шөп шайы — оның таңдауы, оның қамқорлығы.</p>
+        <div class="ing-title rv" data-i18n="a3ing">Құрамындағы 10 өсімдік:</div>
+        <div class="chips" id="chips-gold"></div>
+        <div class="price-row rv">
+          <span class="price">9 600 ₸</span>
+          <span class="per">· 30 <span data-i18n="sachet">қалташа</span></span>
+        </div>
+        <a class="order-link rv" href="#order" data-i18n="toOrder">Тапсырыс беру</a>
+      </div>
+    </div>
+    <div class="tray-solo">
+      <figure class="rv">
+        <div class="photo nat" data-lb><img src="img-14.jpg" alt="Жігер қуат шайының алтын қорабы, шыны шәйнек, демделген шай шынысы мен үшбұрышты шай қалташасы ағаш тұғырда" loading="lazy"></div>
+        <figcaption data-i18n="capTrayMen">«Жігер қуат шайы» — ағаш тұғырдағы шай сәті</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACT 4 · PRICE OF A CUP ============ -->
+<section class="act alt" id="act4">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="a4k">IV акт</div>
+    <h2 class="rv d1" data-i18n="a4t">Бір шыны шайдың бағасы</h2>
+    <div class="orn rv d1" aria-hidden="true"><svg viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 11 H52 M98 11 H150"/><path d="M75 2 L84 11 L75 20 L66 11 Z"/><circle cx="58" cy="11" r="2.4" fill="currentColor" stroke="none"/><circle cx="92" cy="11" r="2.4" fill="currentColor" stroke="none"/><path d="M75 6.5 L78.5 11 L75 15.5 L71.5 11 Z" fill="currentColor" stroke="none"/></svg></div>
+    <div class="math rv d1">
+      <span class="num">9 600 ₸</span>
+      <span class="op">÷</span>
+      <span class="num">30 <span data-i18n="sachet2" style="font-size:.55em">қалташа</span></span>
+      <span class="op">=</span>
+      <span class="eq">320 ₸</span>
+    </div>
+    <p class="math-note rv d2" data-i18n="a4per">бір шыны шайға</p>
+    <p class="lead rv d2" data-i18n="a4p">Бір шыны шай — сырттан алып кететін бір кофеден арзан. Ал оның әрбір құрамы қорабында ашық жазылған.</p>
+  </div>
+</section>
+
+<!-- ============ ACT 5 · BREWING ============ -->
+<section class="act" id="act5">
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="a5k">V акт</div>
+    <h2 class="rv d1" data-i18n="a5t">Дайындау тәсілі</h2>
+    <div class="cup-wrap rv d1" aria-hidden="true">
+      <svg width="86" height="86" viewBox="0 0 86 86">
+        <g class="steam"><path d="M30 26 q4 -7 0 -14"/><path d="M43 28 q4 -7 0 -14"/><path d="M56 26 q4 -7 0 -14"/></g>
+        <path d="M18 36 h46 v10 c0 12 -9 20 -23 20 s-23 -8 -23 -20 Z" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <path d="M64 40 h4 a8 8 0 0 1 0 16 h-6" fill="none" stroke="var(--gold)" stroke-width="3"/>
+        <path d="M14 74 h54" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><div><h3 data-i18n="s1t">Қалташаны салыңыз</h3><p data-i18n="s1d">Бір қалташа шайды шыныға салыңыз.</p></div></div>
+      <div class="step rv d1"><div class="n">2</div><div><h3 data-i18n="s2t">Ыстық су құйыңыз</h3><p data-i18n="s2d">200 мл ыстық су құйыңыз.</p></div></div>
+      <div class="step rv d2"><div class="n">3</div><div><h3 data-i18n="s3t">Демдеңіз</h3><p data-i18n="s3d">3–5 минут күтіңіз.</p></div></div>
+      <div class="step rv d3"><div class="n">4</div><div><h3 data-i18n="s4t">Араластырып, ішіңіз</h3><p data-i18n="s4d">Жақсылап араластырыңыз — шай дайын.</p></div></div>
+    </div>
+    <p class="closing rv" data-i18n="a5note">Күніне 1–2 рет ішіңіз.</p>
+    <div class="brew-solo">
+      <figure class="rv">
+        <div class="photo nat" data-lb><img src="img-15.jpg" alt="Шыны шынының ішінде демделіп жатқан үшбұрышты шай қалташасы ірі планда" loading="lazy"></div>
+        <figcaption data-i18n="capBrewClose">Қалташа шыныда демделуде</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINALE · ORDER ============ -->
+<section class="finale" id="order">
+  <div class="finale-bg" aria-hidden="true"><img src="img-02.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="kicker rv" data-i18n="fk">Финал</div>
+    <h2 class="rv d1 serif" style="font-size:clamp(34px,8.6vw,54px);text-align:center;margin:10px 0 8px" data-i18n="ft">Тапсырыс</h2>
+    <p class="lead rv d1" style="max-width:640px;margin:0 auto 18px;text-align:center" data-i18n="fp">Хикая дастарқанда жалғасады. Шайды таңдап, форманы толтырыңыз — тапсырысыңыз WhatsApp арқылы бірден бізге келеді.</p>
+
+    <form id="order-form" class="rv d2" novalidate>
+      <img class="flogo" src="img-01.png" alt="ASMY">
+      <div class="field">
+        <label for="f-name" data-i18n="fName">Атыңыз</label>
+        <input type="text" id="f-name" autocomplete="name" data-i18n-ph="phName" placeholder="Атыңыз">
+      </div>
+      <div class="field">
+        <label for="f-phone" data-i18n="fPhone">Телефоныңыз</label>
+        <input type="tel" id="f-phone" autocomplete="tel" placeholder="+7 ___ ___ __ __">
+      </div>
+      <div class="field">
+        <label for="f-addr" data-i18n="fAddr">Жеткізу мекенжайы (толық)</label>
+        <input type="text" id="f-addr" autocomplete="street-address" data-i18n-ph="phAddr" placeholder="Қала, көше, үй, пәтер">
+      </div>
+      <div class="field">
+        <label for="f-index" data-i18n="fIndex">Пошта индексі</label>
+        <input type="text" id="f-index" inputmode="numeric" autocomplete="postal-code" placeholder="050000">
+      </div>
+      <div class="field">
+        <label data-i18n="fProd">Қай шайды таңдайсыз?</label>
+        <div class="prod-group" role="radiogroup">
+          <label class="prod-opt"><input type="radio" name="prod" value="pink" checked><span class="po"><span data-i18n="optPink">Жеңілдік шайы</span><small>9 600 ₸</small></span></label>
+          <label class="prod-opt"><input type="radio" name="prod" value="gold"><span class="po"><span data-i18n="optGold">Жігер қуат шайы</span><small>9 600 ₸</small></span></label>
+          <label class="prod-opt"><input type="radio" name="prod" value="both"><span class="po"><span data-i18n="optBoth">Екеуі де</span><small>19 200 ₸</small></span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="fQty">Қорап саны</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" id="q-minus" aria-label="−">−</button>
+          <span class="qty-val" id="q-val">1</span>
+          <button type="button" class="qty-btn" id="q-plus" aria-label="+">+</button>
+        </div>
+      </div>
+      <div class="total-row">
+        <span class="t-lab" data-i18n="fTotal">Барлығы</span>
+        <span class="t-val" id="total-val">9 600 ₸</span>
+      </div>
+      <p class="err" id="form-err" data-i18n="errMsg">Өтінеміз, атыңызды, телефоныңызды және мекенжайыңызды толтырыңыз.</p>
+      <button type="submit" class="submit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+        <span data-i18n="submit">WhatsApp арқылы тапсырыс беру</span>
+      </button>
+    </form>
+
+    <p class="or-line rv" data-i18n="orText">немесе жай ғана жазыңыз:</p>
+    <a class="wa-plain rv" href="https://wa.me/77086703858" target="_blank" rel="noopener" data-i18n="waBtn">WhatsApp-қа жазу</a>
+    <p class="phone-line rv"><a href="tel:+77086703858">+7 708 670 3858</a></p>
+  </div>
+
+  <footer>
+    <div class="footer-logo-wrap"><img src="img-01.png" alt="ASMY"><span class="logo-sheen" aria-hidden="true"></span></div>
+    <div class="fslogan" data-i18n="slogan">Шай дәмді — өмір сәнді</div>
+    <div class="fphone"><a href="tel:+77086703858">+7 708 670 3858</a></div>
+  </footer>
+</section>
+
+<!-- lightbox -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" id="lb-close" aria-label="Жабу / Закрыть">×</button>
+  <img id="lb-img" alt="">
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PRICE = 9600;
+  var I18N = {
+    kk: {
+      slogan:"Шай дәмді — өмір сәнді",
+      heroSub:"Екі шай, екі хикая — таудан дастарқаныңызға дейін.",
+      scroll:"Төмен қарай",
+      a1k:"І акт", a1t:"Таудан келген құрам",
+      a1p1:"Бұл хикая таудан басталады. Алтын қораптың бетіндегі шыңдар мен дала — жай ғана сурет емес: бұл шайлардың құрамындағы өсімдіктердің әлемі. Раушан гүлі, хризантема, лотос жапырағы, годжи жидегі және басқа да өсімдіктер — бәрі осы табиғаттан.",
+      a1p2:"Қораптардың бүйірінде әр өсімдіктің аты суретімен бірге жазылған. Өзіңіз оқып көріңіз — қызғылт қорапта да, алтын қорапта да.",
+      a1close:"Құрамының бәрі қорапта жазылған — көрінеді, оқылады, ештеңе жасырылмаған.",
+      capLotus:"Лотос",
+      capGoji:"Годжи жидегі",
+      capRose:"Раушан гүлі",
+      capToast:"Екі шыны шай — ортақ жылы сәт",
+      capChrys:"Хризантема гүлі",
+      capMint:"Жалбыз",
+      capGinseng:"Женьшень",
+      capTrayWomen:"«Жеңілдік шайы» — ағаш тұғырдағы шай сәті",
+      capTrayMen:"«Жігер қуат шайы» — ағаш тұғырдағы шай сәті",
+      capBrewCup:"Жаңа демделген шай",
+      capBrewClose:"Қалташа шыныда демделуде",
+      a2k:"ІІ акт · Оның қорабы", a2sub:"Чай для лёгкости",
+      a2p:"Күн батып, үй тынышталады. Тері күтімінің кешкі рәсімінен кейін ол өзіне бір шыны шай демдейді — бұл оның өзіне ғана арналған тыныш сәті.",
+      a2ing:"Құрамындағы 6 өсімдік — бірінен соң бірі жанады:",
+      a2giftT:"Қаптамада сыйлық бар",
+      a2gift:"Бұл — қораптың өзінде жазылған кішкентай құпия. Сыйлықтың не екенін қорапты ашқанда көресіз.",
+      a2tag:"«Табиғаттың жеңілдігін сезініңіз»",
+      capPinkFront:"«Жеңілдік шайы» — қораптың алдыңғы беті",
+      sachet:"қалташа", sachet2:"қалташа", toOrder:"Тапсырыс беру",
+      a3k:"ІІІ акт · Жолдасына арналған қорап", a3sub:"Ер азаматтарға арналған шөп шайы",
+      a3p:"Хикая тауға қайтады — алтын қорапта жылқы тұрған шыңдарға. Бұл шайды ол таңдайды, ол демдейді де, бір шыны шайды жолдасының жанына қояды. Ер азаматтарға арналған шөп шайы — оның таңдауы, оның қамқорлығы.",
+      a3ing:"Құрамындағы 10 өсімдік:",
+      capGoldFront:"«Жігер қуат шайы» — қораптың алдыңғы беті",
+      a4k:"IV акт", a4t:"Бір шыны шайдың бағасы", a4per:"бір шыны шайға",
+      a4p:"Бір шыны шай — сырттан алып кететін бір кофеден арзан. Ал оның әрбір құрамы қорабында ашық жазылған.",
+      a5k:"V акт", a5t:"Дайындау тәсілі",
+      s1t:"Қалташаны салыңыз", s1d:"Бір қалташа шайды шыныға салыңыз.",
+      s2t:"Ыстық су құйыңыз", s2d:"200 мл ыстық су құйыңыз.",
+      s3t:"Демдеңіз", s3d:"3–5 минут күтіңіз.",
+      s4t:"Араластырып, ішіңіз", s4d:"Жақсылап араластырыңыз — шай дайын.",
+      a5note:"Күніне 1–2 рет ішіңіз.",
+      fk:"Финал", ft:"Тапсырыс",
+      fp:"Хикая дастарқанда жалғасады. Шайды таңдап, форманы толтырыңыз — тапсырысыңыз WhatsApp арқылы бірден бізге келеді.",
+      fName:"Атыңыз", fPhone:"Телефоныңыз", fAddr:"Жеткізу мекенжайы (толық)", fIndex:"Пошта индексі",
+      fProd:"Қай шайды таңдайсыз?", optPink:"Жеңілдік шайы", optGold:"Жігер қуат шайы", optBoth:"Екеуі де",
+      fQty:"Қорап саны", fTotal:"Барлығы",
+      phName:"Атыңыз", phAddr:"Қала, көше, үй, пәтер",
+      errMsg:"Өтінеміз, атыңызды, телефоныңызды және мекенжайыңызды толтырыңыз.",
+      submit:"WhatsApp арқылы тапсырыс беру",
+      orText:"немесе жай ғана жазыңыз:", waBtn:"WhatsApp-қа жазу"
+    },
+    ru: {
+      slogan:"Вкусный чай — красивая жизнь",
+      heroSub:"Два чая, две истории — от гор к вашему столу.",
+      scroll:"Вниз",
+      a1k:"Акт I", a1t:"Состав, пришедший с гор",
+      a1p1:"Эта история начинается в горах. Вершины и степь на золотой коробке — не просто картинка: это мир растений, из которых собраны эти чаи. Цветки розы, хризантема, лист лотоса, ягоды годжи и другие растения — всё оттуда, из этой природы.",
+      a1p2:"На боковых сторонах коробок каждое растение подписано по имени и показано в картинке. Прочитайте сами — и на розовой коробке, и на золотой.",
+      a1close:"Весь состав напечатан на коробке — виден, читаем, ничего не скрыто.",
+      capLotus:"Лотос",
+      capGoji:"Ягоды годжи",
+      capRose:"Цветки розы",
+      capToast:"Две чашки чая — общий тёплый момент",
+      capChrys:"Хризантема",
+      capMint:"Мята",
+      capGinseng:"Женьшень",
+      capTrayWomen:"«Жеңілдік шайы» — чайная подача на деревянном подносе",
+      capTrayMen:"«Жігер қуат шайы» — чайная подача на деревянном подносе",
+      capBrewCup:"Свежезаваренный чай",
+      capBrewClose:"Пакетик заваривается в чашке",
+      a2k:"Акт II · Её коробка", a2sub:"Чай для лёгкости",
+      a2p:"Солнце садится, дом затихает. После вечернего ритуала ухода за кожей она заваривает себе чашку чая — это её тихая минута только для себя.",
+      a2ing:"Шесть растений в составе — загораются одно за другим:",
+      a2giftT:"В упаковке есть подарок",
+      a2gift:"Это маленькая интрига, напечатанная на самой коробке. Что за подарок — увидите, когда откроете её.",
+      a2tag:"«Ощутите лёгкость природы»",
+      capPinkFront:"«Жеңілдік шайы» — лицевая сторона коробки",
+      sachet:"пакетиков", sachet2:"пакетиков", toOrder:"Заказать",
+      a3k:"Акт III · Коробка для мужа", a3sub:"Травяной чай для мужчин",
+      a3p:"История возвращается в горы — к вершинам, где на золотой коробке стоит конь. Этот чай выбирает она, заваривает она — и ставит чашку рядом с мужем. Травяной чай для мужчин: её выбор, её забота.",
+      a3ing:"Десять растений в составе:",
+      capGoldFront:"«Жігер қуат шайы» — лицевая сторона коробки",
+      a4k:"Акт IV", a4t:"Цена одной чашки", a4per:"за одну чашку чая",
+      a4p:"Одна чашка чая — дешевле кофе навынос. И каждый ингредиент этого чая открыто напечатан на его коробке.",
+      a5k:"Акт V", a5t:"Как заваривать",
+      s1t:"Положите пакетик", s1d:"Один пакетик чая — в чашку.",
+      s2t:"Залейте горячей водой", s2d:"Налейте 200 мл горячей воды.",
+      s3t:"Дайте настояться", s3d:"Подождите 3–5 минут.",
+      s4t:"Перемешайте и пейте", s4d:"Хорошо перемешайте — чай готов.",
+      a5note:"Пейте 1–2 раза в день.",
+      fk:"Финал", ft:"Заказ",
+      fp:"История продолжится за вашим столом. Выберите чай и заполните форму — заказ сразу придёт нам в WhatsApp.",
+      fName:"Ваше имя", fPhone:"Ваш телефон", fAddr:"Адрес доставки (полностью)", fIndex:"Почтовый индекс",
+      fProd:"Какой чай выберете?", optPink:"Жеңілдік шайы — чай для лёгкости", optGold:"Жігер қуат шайы — для мужчин", optBoth:"Оба чая",
+      fQty:"Количество коробок", fTotal:"Итого",
+      phName:"Ваше имя", phAddr:"Город, улица, дом, квартира",
+      errMsg:"Пожалуйста, укажите имя, телефон и адрес доставки.",
+      submit:"Заказать через WhatsApp",
+      orText:"или просто напишите нам:", waBtn:"Написать в WhatsApp"
+    }
+  };
+  var CHIPS = {
+    pink: {
+      kk:["Лотос жапырағы","Кассия тұқымы","Долана жемісі","Сора тұқымы","Пория","Мандарин қабығы"],
+      ru:["Лист лотоса","Семена кассии","Плоды боярышника","Семена конопли","Пория","Кожура мандарина"]
+    },
+    gold: {
+      kk:["Раушан гүлі","Годжи жидегі","Хризантема гүлі","Жалбыз","Женьшень","Полигонатум","Мака","Қызыл құрма","Цистанхе","Жоңғар циномории"],
+      ru:["Цветки розы","Ягоды годжи","Цветки хризантемы","Мята","Женьшень","Полигонатум","Мака","Красные финики","Цистанхе","Циноморий джунгарский"]
+    }
+  };
+  var lang = "kk";
+  var qty = 1;
+
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") + " ₸"; }
+  function prodValue(){
+    var el = document.querySelector('input[name="prod"]:checked');
+    return el ? el.value : "pink";
+  }
+  function unitPrice(){ return prodValue() === "both" ? PRICE*2 : PRICE; }
+  function updateTotal(){
+    document.getElementById("total-val").textContent = fmt(unitPrice()*qty);
+    document.getElementById("q-val").textContent = qty;
+  }
+  function renderChips(){
+    ["pink","gold"].forEach(function(kind){
+      var box = document.getElementById("chips-"+kind);
+      box.innerHTML = "";
+      CHIPS[kind][lang].forEach(function(name,i){
+        var s = document.createElement("span");
+        s.className = "chip";
+        s.textContent = name;
+        s.style.transitionDelay = (i*0.14) + "s";
+        box.appendChild(s);
+      });
+      requestAnimationFrame(function(){ observeChips(box); });
+    });
+  }
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    var dict = I18N[l];
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-ph");
+      if (dict[k] !== undefined) el.setAttribute("placeholder", dict[k]);
+    });
+    document.getElementById("btn-kk").classList.toggle("active", l==="kk");
+    document.getElementById("btn-ru").classList.toggle("active", l==="ru");
+    document.getElementById("btn-kk").setAttribute("aria-pressed", l==="kk");
+    document.getElementById("btn-ru").setAttribute("aria-pressed", l==="ru");
+    renderChips();
+  }
+  document.getElementById("btn-kk").addEventListener("click", function(){ setLang("kk"); });
+  document.getElementById("btn-ru").addEventListener("click", function(){ setLang("ru"); });
+
+  /* reveal on scroll */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.16}) : null;
+  function watch(el){ if (io) io.observe(el); else el.classList.add("in"); }
+  document.querySelectorAll(".rv").forEach(watch);
+
+  /* footer logo: a single gold sweep, once, when it scrolls into view */
+  var footWrap = document.querySelector(".footer-logo-wrap");
+  if (footWrap){
+    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced){
+      if ("IntersectionObserver" in window){
+        var footIO = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if (e.isIntersecting){ footWrap.classList.add("play"); footIO.unobserve(footWrap); }
+          });
+        }, {threshold: 0.35});
+        footIO.observe(footWrap);
+      } else {
+        footWrap.classList.add("play");
+      }
+    }
+  }
+
+  var chipIO = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); chipIO.unobserve(e.target); }
+    });
+  }, {threshold: 0.3}) : null;
+  function observeChips(box){ if (window.__rvFailsafeDone) { box.classList.add("in"); return; } if (chipIO) chipIO.observe(box); else box.classList.add("in"); }
+
+  /* failsafe: content must never stay hidden if a reveal trigger is missed */
+  setTimeout(function(){
+    window.__rvFailsafeDone = true;
+    document.querySelectorAll(".rv:not(.in)").forEach(function(el){ el.classList.add("in"); });
+    document.querySelectorAll(".chips:not(.in)").forEach(function(el){ el.classList.add("in"); });
+  }, 3500);
+
+  /* gentle parallax on hero + finale backgrounds */
+  var plxEls = document.querySelectorAll("[data-plx]");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced && plxEls.length){
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        plxEls.forEach(function(el){
+          var f = parseFloat(el.getAttribute("data-plx")) || 0.15;
+          el.style.transform = "translateY(" + Math.min(y*f, 190) + "px)";
+        });
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+
+  /* gold pen draw-on: starts only once the page has fully loaded AND the
+     hero is on screen; a glowing pen tip rides the head of each stroke
+     while it is drawn (same timings + easing as the CSS stroke
+     animations). When the hero scrolls out of view the sequence resets,
+     so it replays in full each time the hero comes back into view. */
+  var heroEl = document.querySelector(".hero");
+  var drawSvg = document.querySelector(".draw-svg");
+  if (heroEl && drawSvg && !reduced){
+    var penPaths = drawSvg.querySelectorAll(".dp");
+    var penTip = document.getElementById("penTip");
+    var SEGS = [[0.10,0.30],[0.40,0.28],[0.68,0.30],[0.98,0.38],[1.36,0.38],[1.74,0.38],[2.12,0.38],[2.50,0.42]];
+    var penLens = [];
+    penPaths.forEach(function(p){ penLens.push(p.getTotalLength()); });
+    function easeIO(x){
+      var t = x, i, xt, dx;
+      for (i = 0; i < 5; i++){
+        xt = 3*(1-t)*(1-t)*t*0.42 + 3*(1-t)*t*t*0.58 + t*t*t;
+        dx = 3*(1-t)*(1-t)*0.42 + 6*(1-t)*t*0.16 + 3*t*t*0.42;
+        if (!dx) break;
+        t -= (xt - x)/dx;
+        if (t < 0) t = 0; if (t > 1) t = 1;
+      }
+      return 3*(1-t)*t*t + t*t*t;
+    }
+    var penRaf = 0, penT0 = 0;
+    function penTick(now){
+      var t = (now - penT0)/1000, active = -1, prog = 0, i;
+      for (i = 0; i < SEGS.length; i++){
+        if (t >= SEGS[i][0] && t <= SEGS[i][0] + SEGS[i][1]){ active = i; prog = (t - SEGS[i][0])/SEGS[i][1]; break; }
+      }
+      if (active >= 0){
+        var pt = penPaths[active].getPointAtLength(penLens[active] * easeIO(Math.min(prog, 1)));
+        penTip.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+        penTip.setAttribute("opacity", "1");
+      } else {
+        penTip.setAttribute("opacity", "0");
+        if (t > 3.0){ penRaf = 0; return; }
+      }
+      penRaf = requestAnimationFrame(penTick);
+    }
+    function startDraw(){
+      heroEl.classList.remove("play");
+      void heroEl.offsetWidth; /* restart the CSS animations from zero */
+      heroEl.classList.add("play");
+      if (penRaf) cancelAnimationFrame(penRaf);
+      penT0 = performance.now();
+      penRaf = requestAnimationFrame(penTick);
+    }
+    function resetDraw(){
+      heroEl.classList.remove("play");
+      if (penRaf){ cancelAnimationFrame(penRaf); penRaf = 0; }
+      penTip.setAttribute("opacity", "0");
+    }
+    var pageLoaded = document.readyState === "complete";
+    var heroInView = false, drawPlaying = false;
+    function maybeStartDraw(){
+      if (pageLoaded && heroInView && !drawPlaying){
+        drawPlaying = true;
+        startDraw();
+      }
+    }
+    window.addEventListener("load", function(){ pageLoaded = true; maybeStartDraw(); });
+    if ("IntersectionObserver" in window){
+      var heroIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){
+            heroInView = true;
+            maybeStartDraw();
+          } else {
+            heroInView = false;
+            if (drawPlaying){ drawPlaying = false; resetDraw(); }
+          }
+        });
+      }, {threshold: 0.35});
+      heroIO.observe(heroEl);
+    } else {
+      heroInView = true;
+      maybeStartDraw();
+    }
+    /* safety net: if the load event was somehow missed, start anyway */
+    setTimeout(function(){
+      if (!drawPlaying && document.readyState === "complete"){ pageLoaded = true; maybeStartDraw(); }
+    }, 5000);
+  }
+
+  /* quantity + product */
+  document.getElementById("q-minus").addEventListener("click", function(){ if (qty>1){ qty--; updateTotal(); } });
+  document.getElementById("q-plus").addEventListener("click", function(){ if (qty<50){ qty++; updateTotal(); } });
+  document.querySelectorAll('input[name="prod"]').forEach(function(r){
+    r.addEventListener("change", updateTotal);
+  });
+  updateTotal();
+
+  /* order form -> WhatsApp */
+  document.getElementById("order-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var phone = document.getElementById("f-phone").value.trim();
+    var addr = document.getElementById("f-addr").value.trim();
+    var idx = document.getElementById("f-index").value.trim();
+    var err = document.getElementById("form-err");
+    if (!name || !phone || !addr){ err.classList.add("show"); err.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+    err.classList.remove("show");
+    var pv = prodValue();
+    var prodName = pv==="pink" ? "Жеңілдік шайы" : (pv==="gold" ? "Жігер қуат шайы" : (lang==="kk" ? "Екеуі де (Жеңілдік + Жігер)" : "Оба чая (Жеңілдік + Жігер)"));
+    var total = fmt(unitPrice()*qty);
+    var msg;
+    if (lang === "kk"){
+      msg = "Сәлеметсіз бе! ASMY шайына тапсырыс бергім келеді.\n\n" +
+        "Атым: " + name + "\nТелефон: " + phone + "\nМекенжай: " + addr +
+        (idx ? "\nПошта индексі: " + idx : "") +
+        "\nШай: " + prodName + "\nСаны: " + qty + "\nБарлығы: " + total;
+    } else {
+      msg = "Здравствуйте! Хочу заказать чай ASMY.\n\n" +
+        "Имя: " + name + "\nТелефон: " + phone + "\nАдрес: " + addr +
+        (idx ? "\nПочтовый индекс: " + idx : "") +
+        "\nЧай: " + prodName + "\nКоличество: " + qty + "\nИтого: " + total;
+    }
+    window.open("https://wa.me/77086703858?text=" + encodeURIComponent(msg), "_blank");
+  });
+
+  /* lightbox */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lb-img");
+  document.querySelectorAll("[data-lb]").forEach(function(box){
+    box.addEventListener("click", function(){
+      var img = box.querySelector("img");
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lb.classList.add("open");
+    });
+  });
+  function closeLb(){ lb.classList.remove("open"); lbImg.removeAttribute("src"); }
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLb(); });
+
+  renderChips();
+})();
+</script>
+</body>
+</html>
